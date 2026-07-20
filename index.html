@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <title>Website</title>
+</head>
+<body>
+    <header>
+        <a href="#" class="logo">Logo</a>
+        <ul>
+            <li> <a href="#" class="active">Home</a></li>
+            <li> <a href="#">Über uns</a></li>
+            <li> <a href="#">Arbeit</a></li>
+            <li> <a href="#">Kontakt</a></li>
+        </ul>
+    </header>
+    <section>
+        <img src="Bilder/stars.png" id="stars">
+        <img src="Bilder/moon.png" id="moon">
+        <img src="Bilder/mountains_behind.png" id="mountains_behind">
+        <h2 id="text">Moon Light</h2>
+        <a href="#sec" id="btn">Erkunde</a>
+        <img src="Bilder/mountains_front.png" id="mountains_front">
+    </section>
+    <div class="sec" id="sec">
+        <h2>Parallax Scrolling Effects</h2>
+        <p>Der Parallax-Scroll-Effekt ist eine gestalterische Technik im Webdesign, bei der sich verschiedene Ebenen einer Seite beim Scrollen unterschiedlich schnell bewegen. Elemente im Hintergrund, wie zum Beispiel Berge oder der Sternenhimmel, verschieben sich langsamer als Elemente im Vordergrund. Dadurch entsteht der Eindruck von Tiefe und Räumlichkeit, obwohl die gesamte Seite technisch betrachtet nur eine flache, zweidimensionale Fläche ist.
+            <br><br>Umgesetzt wird dieser Effekt meist über JavaScript, indem beim Scroll-Event die aktuelle Scroll-Position ausgelesen wird. Jede Ebene erhält dabei einen eigenen Geschwindigkeitsfaktor: Ebenen, die weiter "hinten" liegen sollen, bewegen sich mit einem kleineren Faktor, Ebenen im Vordergrund mit einem größeren. So entsteht die Illusion, dass sich der Hintergrund langsamer bewegt als die vorderen Elemente, ganz ähnlich wie es beim Blick aus einem fahrenden Auto wirkt: Nahe Objekte am Straßenrand ziehen schnell vorbei, während der Horizont kaum seine Position zu verändern scheint.
+            <br><br>Ursprünglich stammt das Konzept aus der klassischen Animationstechnik der Trickfilmindustrie, wo mehrere transparente, bemalte Glasscheiben hintereinander angeordnet und einzeln bewegt wurden, um Tiefe in gezeichneten Szenen zu erzeugen. Im Webdesign wurde diese Idee übernommen, um Startseiten, Storytelling-Elemente oder Produktpräsentationen lebendiger und interaktiver zu gestalten.
+            <br><br>Ein gut umgesetzter Parallax-Effekt kann eine Website deutlich ansprechender wirken lassen und die Aufmerksamkeit gezielt lenken. Gleichzeitig ist beim Einsatz Vorsicht geboten: Zu viele bewegte Ebenen oder ein zu extremer Geschwindigkeitsunterschied können schnell unruhig wirken oder bei manchen Nutzern Unbehagen auslösen. Zudem sollte auf die Performance geachtet werden, da das ständige Neuberechnen der Positionen beim Scrollen rechenintensiv sein kann, wenn es nicht sauber implementiert ist.
+        </p>
+    </div>
+
+    <footer>
+        <p>Illustrationen: Designed by <a href="https://www.magnific.com" target="_blank">Magnific</a></p>
+    </footer>
+
+    <script>
+        let stars = document.getElementById('stars');
+        let moon = document.getElementById('moon');
+        let mountains_behind = document.getElementById('mountains_behind');
+        let text = document.getElementById('text');
+        let btn = document.getElementById('btn');
+        let mountains_front = document.getElementById('mountains_front');
+        let header = document.querySelector('header');
+
+        window.addEventListener('scroll', function(){
+            let value = window.scrollY;
+            stars.style.left = value * 0.25 + 'px';
+            moon.style.top = value * 1.05 + 'px';
+            mountains_behind.style.top = value * 0.5 + 'px';
+            text.style.marginRight = value * 4 + 'px';
+            text.style.marginTop = value * 1.5 + 'px';
+            btn.style.marginTop = value * 1.5 + 'px';
+            header.style.top = value * 0.5 + 'px';
+
+        })
+    </script>
+</body>
+</html>
